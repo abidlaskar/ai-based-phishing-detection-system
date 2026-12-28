@@ -21,7 +21,7 @@ data/
 
 # Model binaries & intermediate feature matrices (use Git LFS, HF Hub, or DVC)
 artifacts/
-models/
+/models/
 *.pkl
 *.joblib
 *.npz
