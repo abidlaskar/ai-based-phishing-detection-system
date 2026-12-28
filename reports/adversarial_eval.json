@@ -1,0 +1,385 @@
+{
+  "metadata": {
+    "dataset": "data/processed/email_test.csv",
+    "filter": "label == 1",
+    "seed": 42,
+    "max_samples": 500,
+    "num_samples": 500,
+    "total_phishing_in_test": 846,
+    "total_legit_in_test": 1607,
+    "benign_num_samples": 500,
+    "bert_backend": "onnx_int8",
+    "bert_model_path": "artifacts/bert_onnx/model_quantized.onnx",
+    "thresholds_path": "artifacts/calibrated_thresholds.json",
+    "bert_batch_size": 32,
+    "bert_max_length": 256,
+    "elapsed_seconds": 216.01
+  },
+  "thresholds": {
+    "BERT Transformer (ONNX INT8)": 0.46445329905746385,
+    "Logistic Regression": 0.5951358325131133,
+    "Random Forest": 0.63
+  },
+  "clean_baseline": {
+    "BERT Transformer (ONNX INT8)": {
+      "threshold": 0.46445329905746385,
+      "clean_recall": 98.0,
+      "clean_mean_prob": 0.9734114680998012
+    },
+    "Logistic Regression": {
+      "threshold": 0.5951358325131133,
+      "clean_recall": 93.4,
+      "clean_mean_prob": 0.8950318611124287
+    },
+    "Random Forest": {
+      "threshold": 0.63,
+      "clean_recall": 89.8,
+      "clean_mean_prob": 0.84196
+    }
+  },
+  "results": [
+    {
+      "model": "BERT Transformer (ONNX INT8)",
+      "tactic": "character_swaps",
+      "num_samples": 500,
+      "threshold": 0.46445329905746385,
+      "clean_recall": 98.0,
+      "attacked_recall": 99.2,
+      "recall_drop_pp": -1.2000000000000028,
+      "clean_mean_prob": 0.9734114680998012,
+      "attacked_mean_prob": 0.9892157800527446,
+      "mean_prob_drop": -0.015804311952943358
+    },
+    {
+      "model": "Logistic Regression",
+      "tactic": "character_swaps",
+      "num_samples": 500,
+      "threshold": 0.5951358325131133,
+      "clean_recall": 93.4,
+      "attacked_recall": 91.4,
+      "recall_drop_pp": 2.0,
+      "clean_mean_prob": 0.8950318611124287,
+      "attacked_mean_prob": 0.880352208155163,
+      "mean_prob_drop": 0.014679652957265688
+    },
+    {
+      "model": "Random Forest",
+      "tactic": "character_swaps",
+      "num_samples": 500,
+      "threshold": 0.63,
+      "clean_recall": 89.8,
+      "attacked_recall": 89.2,
+      "recall_drop_pp": 0.5999999999999943,
+      "clean_mean_prob": 0.84196,
+      "attacked_mean_prob": 0.8254,
+      "mean_prob_drop": 0.016560000000000002
+    },
+    {
+      "model": "BERT Transformer (ONNX INT8)",
+      "tactic": "leetspeak",
+      "num_samples": 500,
+      "threshold": 0.46445329905746385,
+      "clean_recall": 98.0,
+      "attacked_recall": 99.0,
+      "recall_drop_pp": -1.0,
+      "clean_mean_prob": 0.9734114680998012,
+      "attacked_mean_prob": 0.9870145700764321,
+      "mean_prob_drop": -0.013603101976631027
+    },
+    {
+      "model": "Logistic Regression",
+      "tactic": "leetspeak",
+      "num_samples": 500,
+      "threshold": 0.5951358325131133,
+      "clean_recall": 93.4,
+      "attacked_recall": 90.4,
+      "recall_drop_pp": 3.0,
+      "clean_mean_prob": 0.8950318611124287,
+      "attacked_mean_prob": 0.8676147704343946,
+      "mean_prob_drop": 0.027417090678034085
+    },
+    {
+      "model": "Random Forest",
+      "tactic": "leetspeak",
+      "num_samples": 500,
+      "threshold": 0.63,
+      "clean_recall": 89.8,
+      "attacked_recall": 88.6,
+      "recall_drop_pp": 1.2000000000000028,
+      "clean_mean_prob": 0.84196,
+      "attacked_mean_prob": 0.81796,
+      "mean_prob_drop": 0.024
+    },
+    {
+      "model": "BERT Transformer (ONNX INT8)",
+      "tactic": "zero_width_unicode",
+      "num_samples": 500,
+      "threshold": 0.46445329905746385,
+      "clean_recall": 98.0,
+      "attacked_recall": 98.0,
+      "recall_drop_pp": 0.0,
+      "clean_mean_prob": 0.9734114680998012,
+      "attacked_mean_prob": 0.9734114680998012,
+      "mean_prob_drop": 0.0
+    },
+    {
+      "model": "Logistic Regression",
+      "tactic": "zero_width_unicode",
+      "num_samples": 500,
+      "threshold": 0.5951358325131133,
+      "clean_recall": 93.4,
+      "attacked_recall": 93.0,
+      "recall_drop_pp": 0.4000000000000057,
+      "clean_mean_prob": 0.8950318611124287,
+      "attacked_mean_prob": 0.8948508129324393,
+      "mean_prob_drop": 0.00018104817998942636
+    },
+    {
+      "model": "Random Forest",
+      "tactic": "zero_width_unicode",
+      "num_samples": 500,
+      "threshold": 0.63,
+      "clean_recall": 89.8,
+      "attacked_recall": 89.60000000000001,
+      "recall_drop_pp": 0.19999999999998863,
+      "clean_mean_prob": 0.84196,
+      "attacked_mean_prob": 0.8399800000000001,
+      "mean_prob_drop": 0.0019799999999999996
+    },
+    {
+      "model": "BERT Transformer (ONNX INT8)",
+      "tactic": "synonym_substitution",
+      "num_samples": 500,
+      "threshold": 0.46445329905746385,
+      "clean_recall": 98.0,
+      "attacked_recall": 97.39999999999999,
+      "recall_drop_pp": 0.6000000000000085,
+      "clean_mean_prob": 0.9734114680998012,
+      "attacked_mean_prob": 0.969322325031687,
+      "mean_prob_drop": 0.004089143068114079
+    },
+    {
+      "model": "Logistic Regression",
+      "tactic": "synonym_substitution",
+      "num_samples": 500,
+      "threshold": 0.5951358325131133,
+      "clean_recall": 93.4,
+      "attacked_recall": 92.2,
+      "recall_drop_pp": 1.2000000000000028,
+      "clean_mean_prob": 0.8950318611124287,
+      "attacked_mean_prob": 0.8837026428619361,
+      "mean_prob_drop": 0.01132921825049262
+    },
+    {
+      "model": "Random Forest",
+      "tactic": "synonym_substitution",
+      "num_samples": 500,
+      "threshold": 0.63,
+      "clean_recall": 89.8,
+      "attacked_recall": 87.0,
+      "recall_drop_pp": 2.799999999999997,
+      "clean_mean_prob": 0.84196,
+      "attacked_mean_prob": 0.8202,
+      "mean_prob_drop": 0.021759999999999998
+    },
+    {
+      "model": "BERT Transformer (ONNX INT8)",
+      "tactic": "combined_evasion",
+      "num_samples": 500,
+      "threshold": 0.46445329905746385,
+      "clean_recall": 98.0,
+      "attacked_recall": 99.0,
+      "recall_drop_pp": -1.0,
+      "clean_mean_prob": 0.9734114680998012,
+      "attacked_mean_prob": 0.9870703046478031,
+      "mean_prob_drop": -0.013658836548002156
+    },
+    {
+      "model": "Logistic Regression",
+      "tactic": "combined_evasion",
+      "num_samples": 500,
+      "threshold": 0.5951358325131133,
+      "clean_recall": 93.4,
+      "attacked_recall": 89.60000000000001,
+      "recall_drop_pp": 3.799999999999997,
+      "clean_mean_prob": 0.8950318611124287,
+      "attacked_mean_prob": 0.8606139246948687,
+      "mean_prob_drop": 0.034417936417559955
+    },
+    {
+      "model": "Random Forest",
+      "tactic": "combined_evasion",
+      "num_samples": 500,
+      "threshold": 0.63,
+      "clean_recall": 89.8,
+      "attacked_recall": 83.39999999999999,
+      "recall_drop_pp": 6.400000000000006,
+      "clean_mean_prob": 0.84196,
+      "attacked_mean_prob": 0.7985000000000001,
+      "mean_prob_drop": 0.04345999999999999
+    }
+  ],
+  "benign_noise_fpr": {
+    "filter": "label == 0",
+    "seed": 42,
+    "num_samples": 500,
+    "total_legit_in_test": 1607,
+    "tactics": [
+      "character_swaps",
+      "leetspeak"
+    ],
+    "clean_baseline": {
+      "BERT Transformer (ONNX INT8)": {
+        "threshold": 0.46445329905746385,
+        "clean_fpr": 0.4,
+        "clean_mean_prob": 0.005217448892155101
+      },
+      "Logistic Regression": {
+        "threshold": 0.5951358325131133,
+        "clean_fpr": 1.2,
+        "clean_mean_prob": 0.05677640779849821
+      },
+      "Random Forest": {
+        "threshold": 0.63,
+        "clean_fpr": 0.6,
+        "clean_mean_prob": 0.11054
+      }
+    },
+    "results": [
+      {
+        "model": "BERT Transformer (ONNX INT8)",
+        "tactic": "character_swaps",
+        "num_samples": 500,
+        "threshold": 0.46445329905746385,
+        "clean_fpr": 0.4,
+        "attacked_fpr": 2.1999999999999997,
+        "fpr_increase_pp": 1.7999999999999998,
+        "clean_mean_prob": 0.005217448892155101,
+        "attacked_mean_prob": 0.02235891566476181,
+        "mean_prob_increase": 0.017141466772606712
+      },
+      {
+        "model": "Logistic Regression",
+        "tactic": "character_swaps",
+        "num_samples": 500,
+        "threshold": 0.5951358325131133,
+        "clean_fpr": 1.2,
+        "attacked_fpr": 1.6,
+        "fpr_increase_pp": 0.40000000000000013,
+        "clean_mean_prob": 0.05677640779849821,
+        "attacked_mean_prob": 0.07240455291207443,
+        "mean_prob_increase": 0.01562814511357621
+      },
+      {
+        "model": "Random Forest",
+        "tactic": "character_swaps",
+        "num_samples": 500,
+        "threshold": 0.63,
+        "clean_fpr": 0.6,
+        "attacked_fpr": 2.1999999999999997,
+        "fpr_increase_pp": 1.5999999999999996,
+        "clean_mean_prob": 0.11054,
+        "attacked_mean_prob": 0.14154000000000003,
+        "mean_prob_increase": 0.031000000000000003
+      },
+      {
+        "model": "BERT Transformer (ONNX INT8)",
+        "tactic": "leetspeak",
+        "num_samples": 500,
+        "threshold": 0.46445329905746385,
+        "clean_fpr": 0.4,
+        "attacked_fpr": 5.2,
+        "fpr_increase_pp": 4.8,
+        "clean_mean_prob": 0.005217448892155101,
+        "attacked_mean_prob": 0.050453434564433776,
+        "mean_prob_increase": 0.04523598567227867
+      },
+      {
+        "model": "Logistic Regression",
+        "tactic": "leetspeak",
+        "num_samples": 500,
+        "threshold": 0.5951358325131133,
+        "clean_fpr": 1.2,
+        "attacked_fpr": 1.4000000000000001,
+        "fpr_increase_pp": 0.20000000000000018,
+        "clean_mean_prob": 0.05677640779849821,
+        "attacked_mean_prob": 0.07397289264773302,
+        "mean_prob_increase": 0.017196484849234802
+      },
+      {
+        "model": "Random Forest",
+        "tactic": "leetspeak",
+        "num_samples": 500,
+        "threshold": 0.63,
+        "clean_fpr": 0.6,
+        "attacked_fpr": 1.6,
+        "fpr_increase_pp": 1.0,
+        "clean_mean_prob": 0.11054,
+        "attacked_mean_prob": 0.14076,
+        "mean_prob_increase": 0.03022
+      }
+    ]
+  },
+  "examples": {
+    "character_swaps": [
+      {
+        "sample_index": 1516,
+        "clean": "Kaliteli pornonun adresi: http://www.noseks.com Binlerce porno resim ve film. Yasanmis ger\u00ef\u00bf\u00bdek hikayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdlerin ka\u00ef\u00bf\u00bdamak ve gizli resimleri. Adult oyunlar. Telekizlar. Hepsi http://www.noseks.com adresinde. sadece tiklayin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf...",
+        "attacked": "Kaliteli poronnun adresi: http://www.noseks.com Bnilerce porno resim ve film. Yasamnis ger\u00ef\u00bf\u00bdek hkiayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdlerin ka\u00ef\u00bf\u00bdamak ve gizli reismleri. Adult oyunlar. Telekizlar. Hepsi http://www.noseks.com adresinde. sadece tiklayin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf..."
+      },
+      {
+        "sample_index": 1216,
+        "clean": "Help wanted. We are a 14 year old fortune 500 company, that is growing at a tremendous rate. We are looking for individuals who want to work from home.This is an opportunity to make an excellent income. No experience is required. We will train you.So if you are looking to be employed from home with a career that has...",
+        "attacked": "Help wanted. We are a 14 year old forutne 500 company, that is gorwing at a tremendous rate. We are looking for individauls who want to work from home.This is an opoprtunity to make an excellent income. No exeprience is required. We will train you.So if you are looking to be employed from home with a career that has..."
+      }
+    ],
+    "leetspeak": [
+      {
+        "sample_index": 1516,
+        "clean": "Kaliteli pornonun adresi: http://www.noseks.com Binlerce porno resim ve film. Yasanmis ger\u00ef\u00bf\u00bdek hikayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdlerin ka\u00ef\u00bf\u00bdamak ve gizli resimleri. Adult oyunlar. Telekizlar. Hepsi http://www.noseks.com adresinde. sadece tiklayin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf...",
+        "attacked": "Kaliteli p0rn0nun @dre$i: http://www.noseks.com Binlerce porno resim ve f1lm. Y@sanmi$ ger\u00ef\u00bf\u00bdek hikayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdlerin ka\u00ef\u00bf\u00bdamak ve gizli resimleri. Adult oyunlar. Telekizlar. Hep$1 http://www.noseks.com adresinde. $ad3ce t1kl@yin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf..."
+      },
+      {
+        "sample_index": 1216,
+        "clean": "Help wanted. We are a 14 year old fortune 500 company, that is growing at a tremendous rate. We are looking for individuals who want to work from home.This is an opportunity to make an excellent income. No experience is required. We will train you.So if you are looking to be employed from home with a career that has...",
+        "attacked": "Help w@nt3d. We are a 14 y3@r old fortune 500 c0mp@ny, th@t is growing at a tremendous rate. We are looking for individuals who want to work from h0m3.This is an 0pp0rtunity to m@k3 an excellent income. No experience is required. We will train you.So if you are looking to be employed from home with a career that has..."
+      }
+    ],
+    "zero_width_unicode": [
+      {
+        "sample_index": 1516,
+        "clean": "Kaliteli pornonun adresi: http://www.noseks.com Binlerce porno resim ve film. Yasanmis ger\u00ef\u00bf\u00bdek hikayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdlerin ka\u00ef\u00bf\u00bdamak ve gizli resimleri. Adult oyunlar. Telekizlar. Hepsi http://www.noseks.com adresinde. sadece tiklayin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf...",
+        "attacked": "Kaliteli porn\u200bonun adresi: http://www.noseks.com Binl\u200berce porno resim ve film. Yasa\u200bnmis ger\u00ef\u00bf\u00bdek hikayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdle\u200brin ka\u00ef\u00bf\u00bdam\u200bak ve gizli resi\u200bmleri. Ad\u200bult oyunlar. Telekizlar. He\u200bpsi http://www.noseks.com adresinde. sadece tikl\u200bayin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf..."
+      },
+      {
+        "sample_index": 1216,
+        "clean": "Help wanted. We are a 14 year old fortune 500 company, that is growing at a tremendous rate. We are looking for individuals who want to work from home.This is an opportunity to make an excellent income. No experience is required. We will train you.So if you are looking to be employed from home with a career that has...",
+        "attacked": "Help wan\u200bted. We are a 14 year old for\u200btune 500 company, that is growing at a treme\u200bndous rate. We are loo\u200bking for indiv\u200biduals who want to wo\u200brk fr\u200bom home.This is an oppor\u200btunity to make an excellent inc\u200bome. No experience is required. We will tr\u200bain you.So if you are looking to be employed fr\u200bom ho\u200bme with a car..."
+      }
+    ],
+    "synonym_substitution": [
+      {
+        "sample_index": 1216,
+        "clean": "...go:http://ter.netblah.com:8080We are looking for energetic and self motivated people. If that is you than click on the link and fill out the form, and one of our employment specialist will contact you.To be removed from our link simple go to:http://ter.netblah.com:8080/remove.html2737cCYw6-489ODYT6241mnnu4-719yRi...",
+        "attacked": "...go:http://ter.netblah.com:8080We are looking for energetic and self motivated people. If that is you than visit on the link and fill out the form, and one of our employment specialist will contact you.To be removed from our link simple go to:http://ter.netblah.com:8080/remove.html2737cCYw6-489ODYT6241mnnu4-719yRi..."
+      },
+      {
+        "sample_index": 562,
+        "clean": "...ds it is but it will grow a reception refusal, when lik it does, it will eliminate you mail from our data immediately and it will give. the very last on push--DeathToSpamDeathToSpamDeathToSpam-- ------------------------------------------------------- This sf.net email is sponsored by:ThinkGeek Welcome to geek hea...",
+        "attacked": "...ds it is but it will grow a reception refusal, when lik it does, it will eliminate you mail from our data promptly and it will give. the very last on push--DeathToSpamDeathToSpamDeathToSpam-- ------------------------------------------------------- This sf.net email is sponsored by:ThinkGeek Welcome to geek heaven..."
+      }
+    ],
+    "combined_evasion": [
+      {
+        "sample_index": 1516,
+        "clean": "Kaliteli pornonun adresi: http://www.noseks.com Binlerce porno resim ve film. Yasanmis ger\u00ef\u00bf\u00bdek hikayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdlerin ka\u00ef\u00bf\u00bdamak ve gizli resimleri. Adult oyunlar. Telekizlar. Hepsi http://www.noseks.com adresinde. sadece tiklayin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf...",
+        "attacked": "Kailteli pornonun adresi: http://www.noseks.com Binlerce ponro r3s1m ve film. Yasanmis ger\u00ef\u00bf\u00bdek hikayeler. T\u00ef\u00bf\u00bdrk \u00ef\u00bf\u00bdnl\u00ef\u00bf\u00bdlerin ka\u00ef\u00bf\u00bdamak ve gizli resimleri. Adult oyunlar. Tleekizlar. Hepsi http://www.noseks.com adresinde. sadcee tiklayin \u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf\u00bd\u00ef\u00bf..."
+      },
+      {
+        "sample_index": 1216,
+        "clean": "Help wanted. We are a 14 year old fortune 500 company, that is growing at a tremendous rate. We are looking for individuals who want to work from home.This is an opportunity to make an excellent income. No experience is required. We will train you.So if you are looking to be employed from home with a career that has...",
+        "attacked": "Help wanetd. We are a 14 year old fortune 500 company, th@t is growing at a tremendous rate. We are looknig for individuals who want to work from home.This is an opporutnity to make an excellent income. No experience is required. We will train you.So if you are looking to be epmloyed from h0m3 with a career that has..."
+      }
+    ]
+  }
+}

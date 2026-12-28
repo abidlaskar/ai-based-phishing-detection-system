@@ -1,0 +1,42 @@
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Raw & processed datasets (managed externally or via DVC/LFS)
+*.csv
+datasets/
+data/
+
+# Model binaries & intermediate feature matrices (use Git LFS, HF Hub, or DVC)
+artifacts/
+models/
+*.pkl
+*.joblib
+*.npz
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Keep tracked report tables/charts if desired, ignore scratch outputs
+*.log
+
+# OS & IDE
+.vscode/
+.idea/
+*.lnk
+Thumbs.db
+Desktop.ini

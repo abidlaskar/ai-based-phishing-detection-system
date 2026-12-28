@@ -1,0 +1,55 @@
+# Default pipeline configuration for phishing-detector
+
+paths:
+  raw_email_csv: "Phishing_Email.csv"
+  raw_url_csv: "phishing_site_urls.csv"
+  processed_dir: "data/processed"
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+  bert_local_dir: "artifacts/bert_phishing"
+  bert_onnx_dir: "artifacts/bert_onnx"
+
+data:
+  min_email_chars: 10
+  url_max_samples: 50000
+  timestamp_columns:
+    - "timestamp"
+    - "date"
+    - "sent_at"
+    - "created_at"
+    - "Date"
+
+deduplication:
+  enable_exact: true
+  enable_fuzzy_minhash: true
+  shingle_word_k: 3
+  shingle_char_k: 5
+  num_perm: 64
+  lsh_bands: 16
+  lsh_rows: 4
+  jaccard_threshold: 0.80
+  drop_conflicting_labels: true
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  random_state: 42
+  prefer_time_based: true
+
+features:
+  tfidf_max_features: 5000
+  tfidf_ngram_min: 1
+  tfidf_ngram_max: 2
+  tfidf_stop_words: "english"
+
+evaluation:
+  target_fprs:
+    - 0.01
+    - 0.005
+    - 0.001
+  calibration_target_fpr: 0.01
+  bert_model_name: "cybersectony/phishing-email-detection-distilbert_v2.4.1"
+  bert_eval_max_samples: 0  # 0 means evaluate on full test set
+  bert_batch_size: 32
+  bert_max_length: 256

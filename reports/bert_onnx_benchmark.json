@@ -1,0 +1,73 @@
+{
+  "config": {
+    "num_requests": 100,
+    "warmup": 10,
+    "max_length": 256,
+    "eval_samples": 500,
+    "onnx_dir": "artifacts\\bert_onnx"
+  },
+  "summary": {
+    "p50_speedup_x": 2.01,
+    "throughput_speedup_x": 1.82,
+    "ram_reduction_pct": 74.5
+  },
+  "backends": [
+    {
+      "backend": "pytorch",
+      "label": "PyTorch (FP32)",
+      "num_requests": 100,
+      "max_length": 256,
+      "model_size_mb": null,
+      "load_time_s": 15.921,
+      "p50_latency_ms": 56.03,
+      "p95_latency_ms": 92.12,
+      "mean_latency_ms": 59.65,
+      "throughput_req_per_sec": 16.76,
+      "rss_before_load_mb": 39.2,
+      "rss_after_load_mb": 765.6,
+      "peak_rss_mb": 1002.2,
+      "eval_samples": 500,
+      "eval_accuracy_at_0.5": 0.988,
+      "eval_roc_auc": 0.999018,
+      "eval_recall_at_1pct_fpr": 0.9886
+    },
+    {
+      "backend": "onnx_fp32",
+      "label": "ONNX Runtime (FP32)",
+      "num_requests": 100,
+      "max_length": 256,
+      "model_size_mb": 256.12,
+      "load_time_s": 0.832,
+      "p50_latency_ms": 50.57,
+      "p95_latency_ms": 88.46,
+      "mean_latency_ms": 54.32,
+      "throughput_req_per_sec": 18.41,
+      "rss_before_load_mb": 39.3,
+      "rss_after_load_mb": 333.6,
+      "peak_rss_mb": 377.0,
+      "eval_samples": 500,
+      "eval_accuracy_at_0.5": 0.988,
+      "eval_roc_auc": 0.999018,
+      "eval_recall_at_1pct_fpr": 0.9886
+    },
+    {
+      "backend": "onnx_int8",
+      "label": "ONNX Runtime (INT8)",
+      "num_requests": 100,
+      "max_length": 256,
+      "model_size_mb": 132.85,
+      "load_time_s": 0.634,
+      "p50_latency_ms": 27.91,
+      "p95_latency_ms": 56.42,
+      "mean_latency_ms": 32.7,
+      "throughput_req_per_sec": 30.58,
+      "rss_before_load_mb": 38.8,
+      "rss_after_load_mb": 212.5,
+      "peak_rss_mb": 255.2,
+      "eval_samples": 500,
+      "eval_accuracy_at_0.5": 0.988,
+      "eval_roc_auc": 0.998983,
+      "eval_recall_at_1pct_fpr": 0.983
+    }
+  ]
+}

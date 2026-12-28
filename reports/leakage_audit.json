@@ -1,0 +1,95 @@
+{
+  "email": {
+    "raw_columns": [
+      "Unnamed: 0",
+      "text",
+      "label"
+    ],
+    "deduplication": {
+      "initial_rows": 18634,
+      "dropped_short_or_empty": 541,
+      "exact_duplicates_removed": 585,
+      "exact_label_conflicts_dropped": 0,
+      "fuzzy_clusters_merged": 679,
+      "fuzzy_duplicates_removed": 1157,
+      "fuzzy_label_conflicts_dropped": 0,
+      "final_rows": 16351
+    },
+    "split": {
+      "split_strategy": "stratified",
+      "timestamp_column": null,
+      "ratios": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "counts": {
+        "train": 11445,
+        "val": 2453,
+        "test": 2453
+      },
+      "phishing_rates": {
+        "train": 0.34512887723896896,
+        "val": 0.3452914798206278,
+        "test": 0.34488381573583365
+      }
+    },
+    "leakage_audit": {
+      "passed": true,
+      "split_sizes": {
+        "train": 11445,
+        "val": 2453,
+        "test": 2453
+      },
+      "exact_overlap": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "near_duplicate_overlap": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "jaccard_threshold": 0.8
+    }
+  },
+  "url": {
+    "raw_columns": [
+      "url",
+      "label"
+    ],
+    "deduplication": {
+      "initial_rows": 549346,
+      "dropped_na_or_empty": 0,
+      "label_conflicts_dropped": 3,
+      "exact_duplicates_removed": 42236,
+      "final_rows": 507107
+    },
+    "sampled_rows_after_dedup": 50000,
+    "split": {
+      "split_strategy": "stratified",
+      "timestamp_column": null,
+      "ratios": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "counts": {
+        "train": 35000,
+        "val": 7500,
+        "test": 7500
+      },
+      "phishing_rates": {
+        "train": 0.5,
+        "val": 0.5,
+        "test": 0.5
+      }
+    },
+    "exact_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  }
+}
