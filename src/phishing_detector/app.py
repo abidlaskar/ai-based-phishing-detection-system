@@ -33,10 +33,14 @@ API_BASE_URL = _get_setting("API_BASE_URL", "http://localhost:8000").rstrip("/")
 REQUEST_TIMEOUT = float(_get_setting("API_TIMEOUT_SECONDS", "30.0"))
 
 LOGO_PATH = Path(__file__).resolve().parent / "assets" / "logo.png"
+LOGO_URL = (
+    "https://raw.githubusercontent.com/abidlaskar/"
+    "ai-based-phishing-detection-system/main/src/phishing_detector/assets/logo.png"
+)
 
 st.set_page_config(
     page_title="Phishing Shield | Threat Detection",
-    page_icon=str(LOGO_PATH) if LOGO_PATH.exists() else "🛡️",
+    page_icon=LOGO_URL,
     layout="wide",
     initial_sidebar_state="expanded",
 )
