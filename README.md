@@ -1,23 +1,36 @@
 # AI-Based Phishing Detection System
 
-A modular, leak-free Python package and production FastAPI microservice for phishing email and URL detection using TF-IDF/lexical baselines and ONNX INT8-quantized Transformer inference, evaluated with production-grade **Recall @ Fixed False Positive Rate (FPR)** metrics.
+A modular, leak-free Python package and production FastAPI microservice for phishing email and URL detection using TF-IDF/lexical baselines, XGBoost, and ONNX INT8-quantized DistilBERT inference, evaluated with production-grade **Recall @ Fixed False Positive Rate (FPR)** metrics.
+
+---
+
+## Live Demo (100% Free Cloud Stack)
+
+| Component | Platform | Live Link |
+|---|---|---|
+| **Web Dashboard (Thin UI)** | Streamlit Community Cloud | [abid-phishing-shield.streamlit.app](https://abid-phishing-shield.streamlit.app) *(or default [app link](https://ai-based-phishing-detection-system-p3dhqdeqkurgpybhugkcmd.streamlit.app/))* |
+| **Inference API (FastAPI)** | Render Free Docker | [phishing-shield-api-0yfd.onrender.com](https://phishing-shield-api-0yfd.onrender.com) · [Swagger `/docs`](https://phishing-shield-api-0yfd.onrender.com/docs) · [`/health`](https://phishing-shield-api-0yfd.onrender.com/health) |
+| **Model Artifacts (ONNX INT8 + XGBoost)** | Hugging Face Hub | [abidlaskar/phishing-detector-artifacts](https://huggingface.co/abidlaskar/phishing-detector-artifacts) |
+
+> *Note: Render's free tier spins down after 15 minutes of inactivity, so the first request after idle takes ~50–60 seconds to wake up.*
 
 ---
 
 ## Architecture Overview
 
-- **Production Inference API (`src/phishing_detector/api.py` + `inference.py` + `schemas.py`):**
-  FastAPI service with strict Pydantic v2 schema validation exposing:
-  - `GET /health` — service status, active BERT backend (`onnx_int8`, `onnx_fp32`, or `pytorch`), loaded models, and calibrated thresholds
+- **Production Inference API (`src/phishing_detector/api.py` + `inference.py` + `schemas.py` + `logging_utils.py`):**
+  FastAPI service with strict Pydantic v2 schema validation, backend-strict calibrated thresholds, and privacy-safe structured JSON prediction logging to `stdout` (zero raw email text, URLs, or PII):
+  - `GET /health` — service status, active BERT backend (`onnx_int8`, `onnx_fp32`, or `pytorch`), active calibrated threshold (`bert_threshold_key` / `bert_active_threshold`), loaded models, and calibrated thresholds
   - `POST /v1/predict/email` — email phishing classification across INT8 ONNX Transformer (`bert`), PyTorch (`bert_pytorch`), or TF-IDF baselines (`random_forest`, `logistic_regression`, `naive_bayes`)
   - `POST /v1/predict/url` — char n-gram TF-IDF + lexical URL phishing classification (`xgboost` default, `random_forest`, `logistic_regression`)
+  - `POST /v1/predict/unified` — unified Email + URL fusion endpoint (extracts up to 10 unique URLs, strips trailing punctuation, runs punycode/IP/subdomain/length checks, and fuses `0.65 * email_prob + 0.35 * max_url_prob` with escalation if either signal flags phishing)
   - `GET /v1/reports` — evaluation metrics, leakage audit, and ONNX benchmark results
 - **Thin Streamlit Dashboard (`src/phishing_detector/app.py`):**
-  Pure HTTP client calling the FastAPI service (`API_BASE_URL`) with zero direct model or ML library imports.
+  Pure HTTP client calling the FastAPI service (`API_BASE_URL` via env or `st.secrets`) with a frosted light glassmorphism UI, custom favicon (`src/phishing_detector/assets/logo.png`), and zero direct model or ML library imports.
 - **ONNX Runtime + INT8 Quantization (`src/phishing_detector/models/onnx_bert.py`):**
   Exports the Transformer classifier to ONNX FP32 and applies INT8 dynamic quantization (`MatMul`/`Gemm`), serving tokenization through Rust-backed `tokenizers` without loading PyTorch into the API worker process.
-- **Containerization & CI/CD (`Dockerfile`, `docker-compose.yml`, `.github/workflows/ci.yml`):**
-  Multi-stage slim Docker image running under a non-root user, two-service Docker Compose stack (`api` + `ui` with health checks), and GitHub Actions running `ruff` linting and `pytest` on every push.
+- **Deployment, Containerization & CI/CD (`Dockerfile`, `Dockerfile.render`, `render.yaml`, `docker-compose.yml`, `.github/workflows/ci.yml`):**
+  Multi-stage slim Docker builds (`appuser`), two-service local Docker Compose stack (`api` + `ui` with health checks), free cloud split deployment (`docs/FREE_DEPLOY.md`), and GitHub Actions running `ruff` linting and `pytest` on every push.
 
 ---
 
@@ -152,21 +165,31 @@ python scripts/adversarial_eval.py
 ```text
 ├── .github/workflows/
 │   └── ci.yml                            # GitHub Actions CI (ruff + pytest on every push)
+├── .streamlit/
+│   └── config.toml                       # Light frosted glassmorphism Streamlit theme
 ├── configs/
 │   └── default.yaml                      # Pipeline, MinHash, split, ONNX, and evaluation config
+├── docs/
+│   ├── FREE_DEPLOY.md                    # 100% free Render + Streamlit Cloud + HF Hub guide
+│   └── HUGGINGFACE_DEPLOY.md             # Optional single-container HF Docker Space guide
 ├── scripts/
 │   ├── run_pipeline.py                   # End-to-end dedup, train, calibrate, evaluate
 │   ├── train_bert.py                     # Fine-tune BERT on leak-free train/val splits
 │   ├── export_onnx.py                    # Export BERT to ONNX FP32 & INT8 dynamic quantization
 │   ├── benchmark_bert.py                 # Isolated PyTorch vs ONNX FP32 vs INT8 benchmark
 │   ├── adversarial_eval.py               # Deterministic adversarial obfuscation benchmark
+│   ├── start_render_api.py               # Render startup: fetch prod artifacts & run FastAPI
+│   ├── start_hf_space.py                 # Single-container HF Space launcher
 │   ├── predict_cli.py                    # Interactive CLI using calibrated thresholds
-│   └── hub_sync.py                       # Upload/download artifacts via Hugging Face Hub
+│   └── hub_sync.py                       # Upload/download artifacts via HF Hub (--prod-only, IPv4)
 ├── src/phishing_detector/
 │   ├── api.py                            # FastAPI serving layer (/health, /v1/predict/*, /v1/reports)
 │   ├── schemas.py                        # Pydantic v2 request/response validation schemas
-│   ├── inference.py                      # Decoupled InferenceService managing ONNX & baselines
+│   ├── inference.py                      # Decoupled InferenceService managing ONNX, fusion & baselines
+│   ├── logging_utils.py                  # Privacy-safe structured JSON prediction logger
 │   ├── app.py                            # Thin Streamlit UI client calling FastAPI over HTTP
+│   ├── requirements.txt                  # Slim UI-only deps for Streamlit Community Cloud
+│   ├── assets/logo.png                   # Custom Phishing Shield browser favicon
 │   ├── config.py                         # Typed YAML config loader
 │   ├── deduplication.py                  # Exact + MinHash LSH dedup & leakage audit
 │   ├── preprocessing.py                  # Cleaning, time-based/stratified split builder
@@ -190,10 +213,13 @@ python scripts/adversarial_eval.py
 │   └── test_features_and_evaluation.py   # Train-only TF-IDF & Recall@FPR tests
 ├── reports/                              # Generated audit JSON, benchmark CSV/JSON & ROC plot
 ├── Dockerfile                            # Multi-stage slim non-root Docker build
+├── Dockerfile.render                     # Ultra-slim API-only image for Render free tier (512 MB)
+├── render.yaml                           # Render Blueprint configuration
 ├── docker-compose.yml                    # Production API + thin Streamlit UI stack
 ├── .dockerignore                         # Excludes raw CSVs, data/, and caches from image context
 ├── pyproject.toml                        # Pinned dependencies, ruff, and pytest configuration
-└── requirements.txt                      # Pinned dependencies
+├── requirements-api.txt                  # API-only dependencies (no torch/transformers/streamlit)
+└── requirements.txt                      # Full training + serving pinned dependencies
 ```
 
 ---
@@ -240,6 +266,9 @@ python -m pytest -v
 ### 6. Sync Model Binaries Without Committing Raw `.pkl` / `.onnx` Files to Git
 Model binaries are saved to `artifacts/` (gitignored). Use **Git LFS** (`.gitattributes` preconfigured), **DVC**, or **Hugging Face Hub**:
 ```bash
-python scripts/hub_sync.py upload --repo-id <your-username>/phishing-detector-artifacts
-python scripts/hub_sync.py download --repo-id <your-username>/phishing-detector-artifacts
+# Upload production serving artifacts only (~203 MB, skips unused FP32 checkpoints)
+python scripts/hub_sync.py upload --repo-id abidlaskar/phishing-detector-artifacts --prod-only
+python scripts/hub_sync.py download --repo-id abidlaskar/phishing-detector-artifacts
 ```
+
+See [docs/FREE_DEPLOY.md](docs/FREE_DEPLOY.md) for the full Render + Streamlit Community Cloud deployment walkthrough.
