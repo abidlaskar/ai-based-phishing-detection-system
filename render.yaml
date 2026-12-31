@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: phishing-shield-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PREFER_ONNX
+        value: "true"
+      - key: LOAD_BERT_ON_STARTUP
+        value: "true"
+      - key: HF_ARTIFACTS_REPO_ID
+        value: abidlaskar/phishing-detector-artifacts
+      - key: HF_TOKEN
+        sync: false

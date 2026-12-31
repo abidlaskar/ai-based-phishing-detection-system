@@ -47,9 +47,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Create non-root user for production container security
-RUN groupadd --system appuser && \
-    useradd --system --gid appuser --create-home appuser && \
+# Create non-root user (UID 1000 matches Hugging Face Spaces runtime convention)
+RUN groupadd --system --gid 1000 appuser && \
+    useradd --system --uid 1000 --gid appuser --create-home appuser && \
     mkdir -p /app/artifacts /app/reports /app/.cache/huggingface && \
     chown -R appuser:appuser /app
 
@@ -62,9 +62,9 @@ COPY --chown=appuser:appuser .streamlit/ ./.streamlit/
 
 USER appuser
 
-EXPOSE 8000 8501
+EXPOSE 7860 8000 8501
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)" || exit 1
 
-CMD ["uvicorn", "phishing_detector.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "scripts/start_hf_space.py"]

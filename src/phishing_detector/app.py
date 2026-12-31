@@ -14,8 +14,22 @@ import streamlit as st
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-API_BASE_URL = os.environ.get("API_BASE_URL", "http://localhost:8000").rstrip("/")
-REQUEST_TIMEOUT = float(os.environ.get("API_TIMEOUT_SECONDS", "30.0"))
+def _get_setting(name: str, default: str) -> str:
+    """Read config from env vars first, then Streamlit secrets (for Community Cloud)."""
+    env_val = os.environ.get(name)
+    if env_val:
+        return env_val
+    try:
+        secret_val = st.secrets.get(name)
+        if secret_val is not None:
+            return str(secret_val)
+    except Exception:
+        pass
+    return default
+
+
+API_BASE_URL = _get_setting("API_BASE_URL", "http://localhost:8000").rstrip("/")
+REQUEST_TIMEOUT = float(_get_setting("API_TIMEOUT_SECONDS", "30.0"))
 
 st.set_page_config(
     page_title="Phishing Shield | Threat Detection",
