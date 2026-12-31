@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import os
 import sys
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -31,8 +32,11 @@ def _get_setting(name: str, default: str) -> str:
 API_BASE_URL = _get_setting("API_BASE_URL", "http://localhost:8000").rstrip("/")
 REQUEST_TIMEOUT = float(_get_setting("API_TIMEOUT_SECONDS", "30.0"))
 
+LOGO_PATH = Path(__file__).resolve().parent / "assets" / "logo.png"
+
 st.set_page_config(
     page_title="Phishing Shield | Threat Detection",
+    page_icon=str(LOGO_PATH) if LOGO_PATH.exists() else "🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
